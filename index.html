@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title> Maafin Aku</title>
+    <style> 
+        body {
+            text-align: center;
+            margin-top: 100px;
+            font-family: Arial, sans-serif;
+        }
+ button {
+  padding: 10px 20px;
+  margin: 10px;
+  font-size: 16px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+#yesBtn {
+  background-color: #2ecc71;
+  color: white;
+}
+#noBtn {
+  background-color: #ffcccc;
+  color: #333;
+  position: absolute;
+  transition: all 0.3s;
+}
+#emojiLayer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+#emojiLayer span {
+  position: absolute;
+  font-size: 24px;
+  opacity: 0.3;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0%   { transform: translateY(100vh); }
+  100% { transform: translateY(-10vh); }
+}
+#confetti {
+  position: fixed;
+  inset: 0;          
+  pointer-events: none; 
+}
+
+body {
+  background: linear-gradient(135deg, #ffe6f0, #e6faff);
+  text-align: center;
+  margin-top: 100px;
+  font-family: Arial, sans-serif;
+}
+
+h1 {
+  font-size: 24px;
+  color: #ff4d6d;
+  margin-bottom: 10px;
+}
+p {
+  font-size: 16px;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.card {
+  background: #fff;
+  max-width: 400px;
+  margin: auto;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  position: relative;
+}
+    </style>
+</head>
+<body>
+    <h1>Maafin Aku Ya, Sayang😙</h1>
+    <p>Aku salah, Aku Janji Ga akan Ngulangin Lagi.</p>
+
+    <div class="card">
+  <h1>💖 Maafin aku ya, sayanggg 🥺 💖</h1>
+  <p>🌸 Aku salah, aku janji nggak ngulangin lagi 🌸</p>
+  <button id="yesBtn">Iya, dimaafin 💚</button>
+  <button id="noBtn">gamau 🙈</button>
+  <div id="message"></div>
+</div>
+
+   <div id="emojiLayer"></div>
+   <canvas id="confetti"></canvas>
+
+   <img id="foto1" src="assets/sayangku.png" alt="Foto 1"
+     style="max-width:250px; border-radius:12px; margin:10px auto; display:none;">
+<img id="foto2" src="assets/sayangkuu.jpg" alt="Foto 2"
+     style="max-width:250px; border-radius:12px; margin:10px auto; display:none;">
+<img id="foto3" src="assets/sayangkuuu.png" alt="Foto 3"
+     style="max-width:250px; border-radius:12px; margin:10px auto; display:none;">
+
+     
+<ul id="janjiList" style="list-style:none; padding:0; font-size:16px; display:none;">
+  <li>✅ Chat kamu selalu prioritas</li>
+  <li>✅ No ngilang tanpa kabar</li>
+  <li>✅ Dengerin kamu sampai selesai</li>
+  <li>✅ Kalau salah, aku akui dan perbaiki</li>
+
+
+</ul>
+
+<script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+  
+  noBtn.addEventListener("click", (event) => {
+    event.preventDefault();
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+    noBtn.style.position = "absolute";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  });
+  
+
+    const message = document.getElementById("message");
+
+    yesBtn.addEventListener("click", () => {
+        message.innerHTML = "<p style='color:green'> makasih sayang,";
+    })
+    
+     const emojiLayer = document.getElementById("emojiLayer");
+  const emojis = ["💖","💚","✨","🌸","🥺","🌈"];
+
+  for (let i = 0; i < 15; i++) {
+    const span = document.createElement("span");
+    span.textContent = emojis[i % emojis.length];
+    span.style.left = Math.random() * 100 + "%";
+    span.style.animationDelay = (Math.random() * 6) + "s";
+    span.style.fontSize = (20 + Math.random() * 20) + "px";
+    emojiLayer.appendChild(span);
+  }
+
+   const canvas = document.getElementById("confetti");
+  const ctx = canvas.getContext("2d");
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  let pieces = [];
+
+  function dropConfetti() {
+    pieces = Array.from({length: 120}, () => ({
+      x: Math.random() * canvas.width,
+      y: -10,
+      size: 4 + Math.random() * 6,
+      color: ["#ff6b6b","#feca57","#1dd1a1","#54a0ff","#5f27cd"][Math.floor(Math.random()*5)],
+      speed: 1 + Math.random() * 3
+    }));
+  }
+
+  function tick() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces.forEach(p => {
+      p.y += p.speed;
+      p.x += Math.sin(p.y/20);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(p.x, p.y, p.size, p.size);
+    });
+    requestAnimationFrame(tick);
+  }
+  tick();
+
+
+  yesBtn.addEventListener("click", () => {
+    dropConfetti();
+    message.innerHTML = "<p style='color:green'>Makasih sayang 💖 Aku janji bakal lebih baik!</p>";
+ 
+    document.getElementById("foto1").style.display = "block";
+  document.getElementById("foto2").style.display = "block";
+  document.getElementById("foto3").style.display = "block";
+
+
+  const janji = document.getElementById("janjiList");
+  janji.style.display = "block";
+
+
+ });
+
+
+</script>
+</body>
+</html>
